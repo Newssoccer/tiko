@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIKO — uma nova comunidade de vídeos</title>
+<style>
+:root{color-scheme:dark;--bg:#08090d;--panel:#12141b;--muted:#9ba0ad;--pink:#ff315d;--cyan:#28d7e5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:15px/1.4 Inter,system-ui,Arial,sans-serif}
+button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}
+.top{height:66px;position:sticky;top:0;z-index:5;background:#090a0fee;border-bottom:1px solid #252733;display:flex;align-items:center;justify-content:space-between;padding:0 5vw}
+.logo{font-size:27px;font-weight:900;letter-spacing:-1.5px}.logo span{color:var(--pink)}
+.search{width:min(38vw,430px);background:#1b1e27;border:1px solid #2a2d39;border-radius:24px;padding:11px 17px;color:#fff;outline:none}
+.top-actions{display:flex;gap:10px;align-items:center}.pill{background:#242733;padding:10px 16px;border-radius:9px;font-weight:700}.primary{background:var(--pink);padding:10px 17px;border-radius:9px;font-weight:800}
+.layout{display:grid;grid-template-columns:220px 1fr 260px;gap:25px;max-width:1320px;margin:24px auto;padding:0 22px}
+.side{position:sticky;top:90px;height:max-content}.nav{display:flex;align-items:center;gap:13px;padding:14px 13px;border-radius:10px;color:#d9dbe2;font-weight:700}.nav.active,.nav:hover{background:#1b1d27;color:#fff}.nav b{font-size:20px;width:24px;text-align:center}.side hr{border:0;border-top:1px solid #262833;margin:16px 0}.hint{color:var(--muted);font-size:12px;padding:10px 13px}
+.feed-head{display:flex;justify-content:space-between;align-items:center;margin:3px 0 17px}.feed-head h1{font-size:21px;margin:0}.tabs{color:var(--muted);font-size:13px}.tabs strong{color:#fff;border-bottom:2px solid var(--pink);padding-bottom:8px}
+.post{display:grid;grid-template-columns:minmax(0,1fr) 58px;gap:12px;margin:0 auto 25px;max-width:620px}
+.video{height:min(70vh,680px);min-height:420px;background:linear-gradient(145deg,#25283b,#10131d 60%,#311b31);border-radius:15px;overflow:hidden;position:relative;display:flex;align-items:center;justify-content:center;border:1px solid #282b36}
+.video video{width:100%;height:100%;object-fit:cover;background:#111}.placeholder{text-align:center;padding:28px;color:#d5d8e2}.placeholder .play{font-size:58px;color:#fff;text-shadow:0 5px 30px #000}.placeholder p{color:#aeb4c3;font-size:13px}
+.overlay{position:absolute;bottom:0;left:0;right:0;padding:60px 18px 18px;background:linear-gradient(transparent,#000b);pointer-events:none}.overlay h3{margin:0 0 7px;font-size:16px}.overlay p{margin:0;color:#eee;font-size:13px}
+.actions{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:18px;padding-bottom:10px}.avatar{width:43px;height:43px;border-radius:50%;background:linear-gradient(135deg,var(--pink),#6b4dff);display:grid;place-items:center;font-weight:900;border:2px solid white}.action{display:grid;justify-items:center;gap:3px;background:none;font-size:12px;color:#c7c9d1}.action span{font-size:25px}.action.liked span{color:var(--pink)}
+.rightbox{background:var(--panel);border:1px solid #252834;border-radius:13px;padding:17px;height:max-content}.rightbox h3{margin:0 0 10px;font-size:15px}.rightbox p{font-size:12px;color:var(--muted);line-height:1.6}.tag{display:inline-block;background:#222531;border-radius:6px;padding:6px 9px;margin:4px 3px 0 0;font-size:11px;color:#c7cad4}
+.modal-bg{display:none;position:fixed;inset:0;background:#000b;z-index:10;place-items:center;padding:20px}.modal{background:#171923;border:1px solid #303342;border-radius:15px;padding:22px;width:min(440px,100%)}.modal h2{margin-top:0}.modal input,.modal textarea{width:100%;background:#0d0f16;border:1px solid #343746;border-radius:8px;padding:12px;color:#fff;margin:7px 0 14px}.modal textarea{min-height:75px;resize:vertical}.close{float:right;background:transparent;font-size:22px;color:#aaa}.muted{color:var(--muted);font-size:12px}
+@media(max-width:950px){.layout{grid-template-columns:70px 1fr}.side .label,.side .hint{display:none}.rightcol{display:none}.nav{justify-content:center}.nav b{font-size:22px}}
+@media(max-width:600px){.top{padding:0 13px;height:58px}.search{display:none}.top-actions .pill{display:none}.layout{display:block;padding:0 10px;margin:14px auto}.side{display:none}.video{height:68vh;min-height:390px}.post{gap:7px}.feed-head{padding:0 4px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">ti<span>ko</span></div>
+  <input class="search" placeholder="🔎  Pesquisar vídeos e criadores" aria-label="Pesquisar">
+  <div class="top-actions"><button class="pill" onclick="openUpload()">＋ Publicar</button><button class="primary" onclick="alert('A próxima etapa será criar cadastro e login de verdade!')">Entrar</button></div>
+</header>
+<div class="layout">
+  <aside class="side">
+    <div class="nav active"><b>⌂</b><span class="label">Para você</span></div>
+    <div class="nav"><b>♧</b><span class="label">Seguindo</span></div>
+    <div class="nav"><b>◎</b><span class="label">Explorar</span></div>
+    <div class="nav" onclick="openUpload()"><b>＋</b><span class="label">Publicar vídeo</span></div>
+    <hr><div class="hint">Entre para seguir criadores, curtir vídeos e participar da comunidade Tiko.</div>
+  </aside>
+  <main>
+    <div class="feed-head"><h1>Descubra vídeos</h1><div class="tabs"><strong>Para você</strong>　 Seguindo</div></div>
+    <section id="feed">
+      <article class="post">
+        <div class="video"><div class="placeholder"><div class="play">▶</div><h2>Seu próximo vídeo favorito</h2><p>O feed do Tiko começa aqui. Clique em Publicar para adicionar um vídeo do seu computador.</p></div><div class="overlay"><h3>@tiko_oficial</h3><p>Bem-vindo ao TIKO! Nossa comunidade começa aqui. ✨ #TIKO #ParaVocê</p></div></div>
+        <div class="actions"><div class="avatar">T</div><button class="action" onclick="like(this)"><span>♡</span><b>0</b></button><button class="action" onclick="comment()"><span>▢</span><b>Comentar</b></button><button class="action" onclick="share()"><span>↗</span><b>Compartilhar</b></button></div>
+      </article>
+    </section>
+  </main>
+  <aside class="rightcol">
+    <div class="rightbox">
+      <h3>✨ Bem-vindo ao Tiko</h3>
+      <p>Um espaço para descobrir vídeos, compartilhar momentos e encontrar sua comunidade.</p>
+      <button class="primary" style="width:100%" onclick="openUpload()">＋ Criar publicação</button>
+      <hr style="border:0;border-top:1px solid #2b2e3a;margin:17px 0">
+      <h3>Em alta</h3>
+      <span class="tag">#humor</span><span class="tag">#games</span><span class="tag">#música</span><span class="tag">#esportes</span>
+      <hr style="border:0;border-top:1px solid #2b2e3a;margin:17px 0">
+      <div style="background:linear-gradient(145deg,#20232d,#12141b);border:1px solid #343746;border-radius:11px;padding:14px">
+        <div style="font-size:11px;letter-spacing:1.5px;color:#ff6684;font-weight:900">SONHO TIKO</div>
+        <h3 style="font-size:17px;margin:7px 0">Da internet para a camisa do Peixe. 🖤🤍</h3>
+        <p style="margin:0">Nossa meta é construir uma marca forte e, no futuro, buscar uma parceria com o Santos FC.</p>
+      </div>
+      <p class="muted" style="margin-top:15px">Tiko é um projeto independente e não possui vínculo ou patrocínio oficial do Santos FC.</p>
+    </div>
+  </aside>
+</div>
+<div class="modal-bg" id="modal"><div class="modal"><button class="close" onclick="closeUpload()">×</button><h2>Publicar no Tiko</h2><label class="muted">Escolha um vídeo do seu dispositivo</label><input id="file" type="file" accept="video/*"><label class="muted">Legenda</label><textarea id="caption" placeholder="Escreva uma legenda..."></textarea><button class="primary" onclick="publish()">Adicionar ao feed</button><p class="muted">Nesta primeira versão, o vídeo aparece apenas neste navegador. Ainda não é enviado para a internet.</p></div></div>
+<script>
+function openUpload(){document.getElementById('modal').style.display='grid'}
+function closeUpload(){document.getElementById('modal').style.display='none'}
+function like(btn){let n=btn.querySelector('b'),liked=btn.classList.toggle('liked');n.textContent=Number(n.textContent)+(liked?1:-1);btn.querySelector('span').textContent=liked?'♥':'♡'}
+function comment(){alert('Comentários e contas serão adicionados na próxima etapa.')}
+function share(){if(navigator.clipboard){navigator.clipboard.writeText(location.href).then(()=>alert('Endereço copiado!'))}else alert('Copie o endereço do navegador para compartilhar.')}
+function publish(){let f=document.getElementById('file').files[0],cap=document.getElementById('caption').value.trim();if(!f){alert('Escolha um vídeo primeiro.');return}let url=URL.createObjectURL(f),post=document.createElement('article');post.className='post';post.innerHTML='<div class="video"><video controls playsinline></video><div class="overlay"><h3>@voce</h3><p></p></div></div><div class="actions"><div class="avatar">V</div><button class="action" onclick="like(this)"><span>♡</span><b>0</b></button><button class="action" onclick="comment()"><span>▢</span><b>Comentar</b></button><button class="action" onclick="share()"><span>↗</span><b>Compartilhar</b></button></div>';post.querySelector('video').src=url;post.querySelector('.overlay p').textContent=cap||'Meu vídeo no Tiko ✨';document.getElementById('feed').prepend(post);closeUpload();document.getElementById('file').value='';document.getElementById('caption').value=''}
+</script>
+</body>
+</html>
